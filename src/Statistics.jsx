@@ -15,13 +15,6 @@ import {
     BarElement
 } from "chart.js";
 
-// import {
-//     collection,
-//     getDocs
-// } from "firebase/firestore";
-
-// import { db } from "./firebase";
-
 ChartJS.register(
     ArcElement,
     Tooltip,
@@ -104,23 +97,11 @@ export default function Statistics() {
                     payload: error.message
                 })
             }
-            // const snapshot = await getDocs(collection(db, "tasks"));
-
-            // const tasksList = snapshot.docs.map(doc => ({
-            //     id: doc.id,
-            //     ...doc.data()
-            // }));
-
-            // setTasks(tasksList);
         };
 
 
         fetchTasks();
     }, []);
-
-    // const CompletedTasks = tasks.filter(task => task.status === "Completed").length;
-
-    // const PendingTasks = tasks.filter(task => task.status === "Pending").length;
 
     const roleChartData = useMemo(()=>{
         return{
@@ -138,38 +119,6 @@ export default function Statistics() {
         ]
         }
     }, [state.totalUsers, state.totalAdmins]);
-
-    // useEffect(() => {
-    //     setLoading(true);
-    //     const fetchUsers = async () => {
-
-    //         try {
-    //             console.log("fetchSignInMethodsForEmail..");
-    //             const querySnapshot = await getDocs(
-    //                 collection(db, "users")
-    //             );
-
-    //             const usersList = querySnapshot.docs.map(
-    //                 (doc) => ({
-    //                     id: doc.id,
-    //                     ...doc.data()
-    //                 })
-    //             );
-
-    //             setUsers(usersList);
-
-    //         } catch (error) {
-
-    //             console.error(
-    //                 "error fetching users:", error
-    //             );
-    //         }
-    //         finally {
-    //             setLoading(false);
-    //         }
-    //     };
-    //     fetchUsers();
-    // }, [])
 
     if (state.loading) {
         return <SPLoader />
