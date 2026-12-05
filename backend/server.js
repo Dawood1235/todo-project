@@ -25,16 +25,17 @@ dns.setServers(["1.1.1.1","8.8.8.8"]);
 const app = express();
 app.use(express.json());
 app.use(cors({
-    origin: "https://todo-a19n9gh8r-dawoodiqbal137-8531.vercel.app",
+    origin: [
+        "http://localhost:5173",
+        "https://todo-app-one-gilt-17.vercel.app"
+    ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
-
 }));
 
 
 
 connectDB();
-
 app.use("/api", todoroutes);
 app.use("/", authroutes);
 app.use("/admin", adminroutes);
