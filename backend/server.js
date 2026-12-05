@@ -101,7 +101,7 @@ app.get("/", (req, res) => {
 //     res.send("GET /new is working");
 // });
 
-app.listen(port,()=>{
+app.listen(port, "0.0.0.0", ()=>{
     console.log(`Server running on port ${port}`);
 });
 
